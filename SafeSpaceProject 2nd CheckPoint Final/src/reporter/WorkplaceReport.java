@@ -1,9 +1,7 @@
 package reporter;
 
-/**
- * A report of an incident at work. Extends Report (inheritance).
- * Author: MouriceOffor
- */
+// A report of an incident at work extends Report inheritance.
+// author MouriceOffor
 public class WorkplaceReport extends Report {
 
     private String employer;
@@ -28,6 +26,6 @@ public class WorkplaceReport extends Report {
 
     @Override
     public String toFileString() {
-        return super.toFileString() + "," + employer + "," + department;
+        return super.toFileString() + "|" + employer + "|" + department;
     }
 }
