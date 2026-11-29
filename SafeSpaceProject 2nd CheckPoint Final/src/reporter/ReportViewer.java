@@ -17,8 +17,34 @@ public class ReportViewer extends javax.swing.JFrame {
     /**
      * Creates new form ReportViewer
      */
+        private ReportManager manager = new ReportManager();
+
     public ReportViewer() {
         initComponents();
+        // The Delete button is connected here (not in the designer)
+        deleteBtn.addActionListener(e -> deleteSelected());
+        showReports(manager.getReports());
+    }
+
+    // Puts the reports in the list into the table, replacing what is there
+    private void showReports(java.util.ArrayList<Report> list) {
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) table.getModel();
+        model.setRowCount(0);
+        for (Report r : list) {
+            model.addRow(new Object[]{r.getReportId(), r.getType(), r.getLocation(), r.getDate(), r.getDescription()});
+        }
+    }
+
+    // Deletes the report that is selected in the table
+    private void deleteSelected() {
+        int row = table.getSelectedRow();
+        if (row == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please select a report first.");
+            return;
+        }
+        int id = Integer.parseInt(table.getValueAt(row, 0).toString());
+        manager.deleteReport(id);
+        showReports(manager.search(searchBox.getText().trim()));
     }
 
     /**
@@ -131,9 +157,8 @@ public class ReportViewer extends javax.swing.JFrame {
                 .addComponent(jLabel1)
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel2)
-                        .addComponent(searchBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel2)
+                    .addComponent(searchBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(searchBtn))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 38, Short.MAX_VALUE)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 302, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -149,7 +174,7 @@ public class ReportViewer extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void searchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBtnActionPerformed
-        // TODO add your handling code here:
+                showReports(manager.search(searchBox.getText().trim()));
     }//GEN-LAST:event_searchBtnActionPerformed
 
     private void newBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_newBtnActionPerformed
