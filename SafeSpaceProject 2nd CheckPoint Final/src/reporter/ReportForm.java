@@ -13,6 +13,7 @@ import safespaceapp.MainMenu;
 public class ReportForm extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ReportForm.class.getName());
+        private ReportManager manager = new ReportManager();
 
     /**
      * Creates new form ReportForm
@@ -163,11 +164,38 @@ public class ReportForm extends javax.swing.JFrame {
     }//GEN-LAST:event_locationFieldActionPerformed
 
     private void submitBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitBtnActionPerformed
-        // TODO add your handling code here:
+                String type = TypeBox.getSelectedItem().toString();
+        String location = locationField.getText().trim();
+        String date = dateField.getText().trim();
+        String description = descArea.getText().trim();
+
+        // Make sure nothing is left empty
+        if (location.equals("") || date.equals("") || description.equals("")) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please fill in all the fields.");
+            return;
+        }
+
+        // Make the right kind of report (the ID is given by the manager)
+        Report report;
+        if (type.equals("Workplace")) {
+            report = new WorkplaceReport(0, location, date, description, "N/A", "N/A");
+        } else {
+            report = new SchoolReport(0, location, date, description, "N/A", "N/A");
+        }
+        manager.addReport(report);
+
+        javax.swing.JOptionPane.showMessageDialog(this, "Report submitted. Your report number is " + report.getReportId());
+        locationField.setText("");
+        dateField.setText("");
+        descArea.setText("");
+        TypeBox.setSelectedIndex(0);
     }//GEN-LAST:event_submitBtnActionPerformed
 
     private void clearBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearBtnActionPerformed
-        // TODO add your handling code here:
+                locationField.setText("");
+        dateField.setText("");
+        descArea.setText("");
+        TypeBox.setSelectedIndex(0);
     }//GEN-LAST:event_clearBtnActionPerformed
 
     private void viewBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewBtnActionPerformed
