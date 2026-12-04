@@ -25,7 +25,12 @@ public class ReportForm extends javax.swing.JFrame {
     //checks the date is real in dd/mm/yyyy not in the future 
     private boolean dateIsValid(String date){
         try {
-            java.time.format.DateTimeFormatter format = java.time.format.DateTimeFormatter.ofPattern("dd/mm/uuuu");
+            java.time.format.DateTimeFormatter format = java.time.format.DateTimeFormatter.ofPattern("dd/mm/uuuu")
+                    .withResolverStyle(java.time.format.ResolverStyle.STRICT);
+            java.time.LocalDate incidentDate = java.time.LocalDate.parse(date, format);
+            if (incidentDate.isAfter(java.time.LocalDate.now())) {
+                return false;
+            
         }
     }
 
