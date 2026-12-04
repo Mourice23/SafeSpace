@@ -8,7 +8,7 @@ import safespaceapp.MainMenu;
 
 /**
  *
- * @author mouriceoffor
+ * mouriceoffor
  */
 public class ReportViewer extends javax.swing.JFrame {
     
