@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package safespace;
-
+import javax.swing.JOptionPane;
 /**
  *
  * @author danie
@@ -28,6 +28,7 @@ public class EmployeeGUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        buttonGroup1 = new javax.swing.ButtonGroup();
         titleLbl = new javax.swing.JButton();
         commentLbl = new javax.swing.JLabel();
         nameLbl = new javax.swing.JLabel();
@@ -37,8 +38,8 @@ public class EmployeeGUI extends javax.swing.JFrame {
         salaryLbl = new javax.swing.JLabel();
         salaryTxtField = new javax.swing.JTextField();
         genderLbl = new javax.swing.JLabel();
-        maleRadioButton = new javax.swing.JRadioButton();
-        femalejRadioButton = new javax.swing.JRadioButton();
+        maleButton = new javax.swing.JRadioButton();
+        femaleButton = new javax.swing.JRadioButton();
         addBtn = new javax.swing.JButton();
         clearBtn = new javax.swing.JButton();
         calculatorButton = new javax.swing.JButton();
@@ -69,13 +70,16 @@ public class EmployeeGUI extends javax.swing.JFrame {
         genderLbl.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         genderLbl.setText("Gender:");
 
-        maleRadioButton.setText("Male");
-        maleRadioButton.addActionListener(this::maleRadioButtonActionPerformed);
+        buttonGroup1.add(maleButton);
+        maleButton.setText("Male");
+        maleButton.addActionListener(this::maleButtonActionPerformed);
 
-        femalejRadioButton.setText("female");
+        buttonGroup1.add(femaleButton);
+        femaleButton.setText("female");
 
         addBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         addBtn.setText("Add Employee");
+        addBtn.addActionListener(this::addBtnActionPerformed);
 
         clearBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         clearBtn.setText("Clear");
@@ -107,7 +111,7 @@ public class EmployeeGUI extends javax.swing.JFrame {
                         .addGroup(layout.createSequentialGroup()
                             .addComponent(genderLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGap(18, 18, 18)
-                            .addComponent(maleRadioButton, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(maleButton, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addComponent(recordsBtn)))
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
@@ -118,7 +122,7 @@ public class EmployeeGUI extends javax.swing.JFrame {
                                     .addComponent(nameTxtField)
                                     .addComponent(jobTxtField, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(salaryTxtField, javax.swing.GroupLayout.DEFAULT_SIZE, 120, Short.MAX_VALUE))
-                                .addComponent(femalejRadioButton, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(femaleButton, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(layout.createSequentialGroup()
                                 .addGap(22, 22, 22)
                                 .addComponent(calculatorButton)))
@@ -155,8 +159,8 @@ public class EmployeeGUI extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(genderLbl)
-                        .addComponent(maleRadioButton))
-                    .addComponent(femalejRadioButton))
+                        .addComponent(maleButton))
+                    .addComponent(femaleButton))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(addBtn)
@@ -171,9 +175,9 @@ public class EmployeeGUI extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void maleRadioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_maleRadioButtonActionPerformed
+    private void maleButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_maleButtonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_maleRadioButtonActionPerformed
+    }//GEN-LAST:event_maleButtonActionPerformed
 
     private void calculatorButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_calculatorButtonActionPerformed
         // TODO add your handling code here:
@@ -191,6 +195,55 @@ public class EmployeeGUI extends javax.swing.JFrame {
         records.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_recordsBtnActionPerformed
+
+    private void addBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addBtnActionPerformed
+        // TODO add your handling code here:
+        
+        String name = nameTxtField.getText().trim();
+String jobTitle = jobTxtField.getText().trim();
+String salaryText = salaryTxtField.getText().trim();
+
+if (name.isEmpty() || jobTitle.isEmpty() || salaryText.isEmpty()) {
+    JOptionPane.showMessageDialog(this, "Please complete all fields.");
+    return;
+}
+
+if (!maleButton.isSelected() && !femaleButton.isSelected()) {
+    JOptionPane.showMessageDialog(this, "Please select a gender.");
+    return;
+}
+
+try {
+    double salary = Double.parseDouble(salaryText);
+
+    if (!Double.isFinite(salary) || salary <= 0) {
+        JOptionPane.showMessageDialog(this, "Please enter a valid positive salary.");
+        return;
+    }
+
+    int employeeId = EmployeeManager.generateId();
+
+    Employee employee;
+
+    if (maleButton.isSelected()) {
+        employee = new MaleEmployee(employeeId, name, jobTitle, salary);
+    } else {
+        employee = new FemaleEmployee(employeeId, name, jobTitle, salary);
+    }
+
+    EmployeeManager.employees.add(employee);
+
+    JOptionPane.showMessageDialog(this, "Employee added successfully!");
+
+    nameTxtField.setText("");
+    jobTxtField.setText("");
+    salaryTxtField.setText("");
+    buttonGroup1.clearSelection();
+
+} catch (NumberFormatException e) {
+    JOptionPane.showMessageDialog(this, "Please enter a valid salary.");
+}
+    }//GEN-LAST:event_addBtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -219,14 +272,15 @@ public class EmployeeGUI extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton addBtn;
+    private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JButton calculatorButton;
     private javax.swing.JButton clearBtn;
     private javax.swing.JLabel commentLbl;
-    private javax.swing.JRadioButton femalejRadioButton;
+    private javax.swing.JRadioButton femaleButton;
     private javax.swing.JLabel genderLbl;
     private javax.swing.JLabel jobLbl;
     private javax.swing.JTextField jobTxtField;
-    private javax.swing.JRadioButton maleRadioButton;
+    private javax.swing.JRadioButton maleButton;
     private javax.swing.JLabel nameLbl;
     private javax.swing.JTextField nameTxtField;
     private javax.swing.JButton recordsBtn;

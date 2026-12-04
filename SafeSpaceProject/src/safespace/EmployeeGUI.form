@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
 <Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
+  <NonVisualComponents>
+    <Component class="javax.swing.ButtonGroup" name="buttonGroup1">
+    </Component>
+  </NonVisualComponents>
   <Properties>
     <Property name="defaultCloseOperation" type="int" value="3"/>
   </Properties>
@@ -39,7 +43,7 @@
                       <Group type="102" alignment="0" attributes="0">
                           <Component id="genderLbl" min="-2" pref="59" max="-2" attributes="0"/>
                           <EmptySpace type="separate" max="-2" attributes="0"/>
-                          <Component id="maleRadioButton" min="-2" pref="98" max="-2" attributes="0"/>
+                          <Component id="maleButton" min="-2" pref="98" max="-2" attributes="0"/>
                       </Group>
                       <Component id="recordsBtn" alignment="0" min="-2" max="-2" attributes="0"/>
                   </Group>
@@ -54,7 +58,7 @@
                                   <Component id="jobTxtField" min="-2" pref="110" max="-2" attributes="0"/>
                                   <Component id="salaryTxtField" alignment="0" pref="120" max="32767" attributes="0"/>
                               </Group>
-                              <Component id="femalejRadioButton" alignment="1" min="-2" pref="98" max="-2" attributes="0"/>
+                              <Component id="femaleButton" alignment="1" min="-2" pref="98" max="-2" attributes="0"/>
                           </Group>
                           <Group type="102" alignment="0" attributes="0">
                               <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
@@ -103,9 +107,9 @@
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="genderLbl" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="maleRadioButton" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="maleButton" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
-                  <Component id="femalejRadioButton" min="-2" max="-2" attributes="0"/>
+                  <Component id="femaleButton" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace type="separate" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
@@ -183,16 +187,22 @@
         <Property name="text" type="java.lang.String" value="Gender:"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JRadioButton" name="maleRadioButton">
+    <Component class="javax.swing.JRadioButton" name="maleButton">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroup1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Male"/>
       </Properties>
       <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="maleRadioButtonActionPerformed"/>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="maleButtonActionPerformed"/>
       </Events>
     </Component>
-    <Component class="javax.swing.JRadioButton" name="femalejRadioButton">
+    <Component class="javax.swing.JRadioButton" name="femaleButton">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroup1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="female"/>
       </Properties>
     </Component>
@@ -203,6 +213,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="Add Employee"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="addBtnActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="clearBtn">
       <Properties>
