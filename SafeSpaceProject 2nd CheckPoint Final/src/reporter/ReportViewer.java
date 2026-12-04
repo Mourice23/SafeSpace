@@ -204,6 +204,11 @@ public class ReportViewer extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "no activity yet.");
             return;
         }
+        // newest first so the latest is at the top
+        String text = "";
+        for (int i = entries.size() - 1; i >= 0; i--) {
+            text = text + entries.get(i) + "\n";
+        }
     }//GEN-LAST:event_logBtnActionPerformed
 
     /**
