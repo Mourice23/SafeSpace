@@ -2,8 +2,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package paygap;
-
+package safespace;
+import javax.swing.JOptionPane;
 /**
  *
  * @author danie
@@ -36,7 +36,7 @@ public class EmployeeRecordsGUI extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         recordsTextArea = new javax.swing.JTextArea();
         displayBtn = new javax.swing.JButton();
-        jButton1 = new javax.swing.JButton();
+        deleteButton = new javax.swing.JButton();
         backBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -50,6 +50,7 @@ public class EmployeeRecordsGUI extends javax.swing.JFrame {
 
         searchBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         searchBtn.setText("Search");
+        searchBtn.addActionListener(this::searchBtnActionPerformed);
 
         searchTxtField.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
@@ -62,9 +63,11 @@ public class EmployeeRecordsGUI extends javax.swing.JFrame {
 
         displayBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         displayBtn.setText("Display All");
+        displayBtn.addActionListener(this::displayBtnActionPerformed);
 
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton1.setText("Delete Employee");
+        deleteButton.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        deleteButton.setText("Delete Employee");
+        deleteButton.addActionListener(this::deleteButtonActionPerformed);
 
         backBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         backBtn.setText("Back To Employee GUI");
@@ -101,7 +104,7 @@ public class EmployeeRecordsGUI extends javax.swing.JFrame {
                 .addGap(44, 44, 44)
                 .addComponent(displayBtn)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jButton1)
+                .addComponent(deleteButton)
                 .addGap(48, 48, 48))
         );
         layout.setVerticalGroup(
@@ -121,7 +124,7 @@ public class EmployeeRecordsGUI extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 33, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(displayBtn)
-                    .addComponent(jButton1))
+                    .addComponent(deleteButton))
                 .addGap(42, 42, 42)
                 .addComponent(backBtn)
                 .addGap(45, 45, 45))
@@ -136,6 +139,74 @@ public class EmployeeRecordsGUI extends javax.swing.JFrame {
         employee.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_backBtnActionPerformed
+
+    private void displayBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_displayBtnActionPerformed
+        // TODO add your handling code here:
+        recordsTextArea.setText("");
+
+        if (EmployeeManager.employees.isEmpty()) {
+        recordsTextArea.setText("No employee records found.");
+            } else {
+          for (Employee employee : EmployeeManager.employees) {
+        recordsTextArea.append(employee.displayDetails());
+        recordsTextArea.append("\n----------------------\n");
+    }
+}
+    }//GEN-LAST:event_displayBtnActionPerformed
+
+    private void searchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBtnActionPerformed
+        // TODO add your handling code here:
+        
+        String search = searchTxtField.getText().trim();
+
+        recordsTextArea.setText("");
+
+        if (search.isEmpty()) {
+        recordsTextArea.setText("Please enter an employee name.");
+            return;
+    }
+
+        for (Employee employee : EmployeeManager.employees) {
+
+            if (employee.getName().toLowerCase().contains(search.toLowerCase())) {
+
+        recordsTextArea.append(employee.displayDetails());
+        recordsTextArea.append("\n----------------------\n");
+    }
+}
+
+if (recordsTextArea.getText().isEmpty()) {
+    recordsTextArea.setText("Employee not found.");
+}
+    }//GEN-LAST:event_searchBtnActionPerformed
+
+    private void deleteButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteButtonActionPerformed
+        // TODO add your handling code here:
+        
+        String search = searchTxtField.getText().trim();
+
+if (search.isEmpty()) {
+    recordsTextArea.setText("Please enter an employee name.");
+    return;
+}
+
+for (int i = 0; i < EmployeeManager.employees.size(); i++) {
+
+    Employee employee = EmployeeManager.employees.get(i);
+
+    if (employee.getName().equalsIgnoreCase(search)) {
+
+        EmployeeManager.employees.remove(i);
+        EmployeeManager.saveEmployees();
+
+        recordsTextArea.setText("Employee deleted successfully.");
+        searchTxtField.setText("");
+        return;
+    }
+}
+
+recordsTextArea.setText("Employee not found.");
+    }//GEN-LAST:event_deleteButtonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -164,8 +235,8 @@ public class EmployeeRecordsGUI extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton backBtn;
+    private javax.swing.JButton deleteButton;
     private javax.swing.JButton displayBtn;
-    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JScrollPane jScrollPane1;

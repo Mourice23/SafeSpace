@@ -2,8 +2,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package paygap;
-
+package safespace;
+import javax.swing.JOptionPane;
 /**
  *
  * @author danie
@@ -58,13 +58,17 @@ public class GenderPayGapCalculatorGUI extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel1.setText("Average Female Salary:");
 
+        maleTxtField.setEditable(false);
         maleTxtField.setText("calculated from employee records");
 
+        femaleTxtField.setEditable(false);
         femaleTxtField.setText("calculated from employee records");
 
         calculateBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         calculateBtn.setText("Calculate Pay Gap");
+        calculateBtn.addActionListener(this::calculateBtnActionPerformed);
 
+        payGapTxtArea.setEditable(false);
         payGapTxtArea.setColumns(20);
         payGapTxtArea.setRows(5);
         payGapTxtArea.setText("          Gender Pay Gap\n                     %");
@@ -158,6 +162,54 @@ public class GenderPayGapCalculatorGUI extends javax.swing.JFrame {
         form.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_backButtonActionPerformed
+
+    private void calculateBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_calculateBtnActionPerformed
+        // TODO add your handling code here:
+        
+        String jobTitle = jobTxtField.getText().trim();
+
+double maleTotal = 0;
+double femaleTotal = 0;
+
+int maleCount = 0;
+int femaleCount = 0;
+
+if (jobTitle.isEmpty()) {
+    JOptionPane.showMessageDialog(this, "Please enter a job title.");
+    return;
+}
+
+for (Employee employee : EmployeeManager.employees) {
+
+    if (employee.getJobTitle().equalsIgnoreCase(jobTitle)) {
+
+        if (employee instanceof MaleEmployee) {
+            maleTotal += employee.getSalary();
+            maleCount++;
+        }
+
+        else if (employee instanceof FemaleEmployee) {
+            femaleTotal += employee.getSalary();
+            femaleCount++;
+        }
+    }
+}
+
+if (maleCount == 0 || femaleCount == 0) {
+    JOptionPane.showMessageDialog(this,
+            "Both male and female employee records are required.");
+    return;
+}
+
+double maleAverage = maleTotal / maleCount;
+double femaleAverage = femaleTotal / femaleCount;
+
+double payGap = ((maleAverage - femaleAverage) / maleAverage) * 100;
+
+maleTxtField.setText(String.format("%.2f", maleAverage));
+femaleTxtField.setText(String.format("%.2f", femaleAverage));
+payGapTxtArea.setText(String.format("%.2f%%", payGap));
+    }//GEN-LAST:event_calculateBtnActionPerformed
 
     /**
      * @param args the command line arguments
