@@ -174,6 +174,11 @@ public class ReportForm extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Please fill in all the fields.");
             return;
         }
+        //makeing sure the date is a real date like 12/12/12
+        if (!dateIsValid(date)) {
+            javax.swing.JOptionPane.showMessageDialog(null, "please Enter a real date");
+            return
+        }
 
         // Make the right kind of report (the ID is given by the manager)
         Report report;
