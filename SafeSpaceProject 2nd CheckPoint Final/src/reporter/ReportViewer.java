@@ -209,6 +209,9 @@ public class ReportViewer extends javax.swing.JFrame {
         for (int i = entries.size() - 1; i >= 0; i--) {
             text = text + entries.get(i) + "\n";
         }
+        javax.swing.JTextArea area = new javax.swing.JTextArea(text, 15, 40);
+        area.setEditable(false);
+        javax.swing.JOptionPane.showMessageDialog(this, new javax.swing.JScrollPane(area), "Activity Log", javax.swing.JOptionPane.PLAIN_MESSAGE);
     }//GEN-LAST:event_logBtnActionPerformed
 
     /**
