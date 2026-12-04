@@ -21,6 +21,13 @@ public class ReportForm extends javax.swing.JFrame {
     public ReportForm() {
         initComponents();
     }
+    
+    //checks the date is real in dd/mm/yyyy not in the future 
+    private boolean dateIsValid(String date){
+        try {
+            java.time.format.DateTimeFormatter format = java.time.format.DateTimeFormatter.ofPattern("dd/mm/uuuu");
+        }
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
